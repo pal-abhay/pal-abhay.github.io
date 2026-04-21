@@ -40,7 +40,7 @@ export function Impact() {
               Selected impact, <span className="text-gold">not slogans.</span>
             </>
           }
-          description="Specifics over adjectives. Each number below is something I personally executed, governed, monitored or designed."
+          description="Four operations I personally executed, governed or designed. Specifics over adjectives."
         />
 
         <div ref={ref} className="mt-12 grid gap-6 lg:grid-cols-12">
