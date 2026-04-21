@@ -6,9 +6,6 @@ import {
   Phone,
   Code2,
   AtSign,
-  FileText,
-  Presentation,
-  Newspaper,
   Award,
   Folder,
   ArrowRight,
@@ -105,7 +102,7 @@ export function Resources() {
           ))}
         </div>
 
-        <div className="mt-6 grid gap-2 sm:grid-cols-3 lg:grid-cols-7">
+        <div className="mt-6 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
           {placeholders.map((p) => (
             <div
               key={p.label}
