@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { Download, Linkedin as LinkedinIcon, Mail } from "lucide-react";
+import { Download, Briefcase, Mail } from "lucide-react";
+const LinkedinIcon = Briefcase;
 import { profile } from "./data";
 
 export function FinalCTA() {

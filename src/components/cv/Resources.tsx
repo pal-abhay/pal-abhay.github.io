@@ -1,11 +1,11 @@
 import { motion } from "framer-motion";
 import {
   Download,
-  Linkedin as LinkedinIcon,
+  Briefcase,
   Mail,
   Phone,
-  Github as GithubIcon,
-  Twitter as TwitterIcon,
+  Code2,
+  AtSign,
   FileText,
   Presentation,
   Newspaper,
@@ -14,9 +14,9 @@ import {
   ArrowRight,
 } from "lucide-react";
 
-const Linkedin = LinkedinIcon;
-const Github = GithubIcon;
-const Twitter = TwitterIcon;
+const Linkedin = Briefcase;
+const Github = Code2;
+const Twitter = AtSign;
 import { profile } from "./data";
 import { SectionHeader } from "./SectionHeader";
 
