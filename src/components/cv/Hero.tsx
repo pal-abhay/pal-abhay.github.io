@@ -68,7 +68,7 @@ export function Hero() {
                 className="group inline-flex items-center gap-2 rounded-md bg-gold px-5 py-3 font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-primary-foreground transition-all hover:brightness-110"
                 style={{ boxShadow: "var(--shadow-glow-gold)" }}
               >
-                <Mail className="h-4 w-4" /> Hire me
+                <Mail className="h-4 w-4" /> Get in touch
               </a>
               <a
                 href={profile.cvFile}
