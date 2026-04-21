@@ -72,10 +72,10 @@ export function FinalCTA() {
       <footer className="mx-auto mt-24 max-w-7xl border-t border-border px-5 pt-6 sm:px-8">
         <div className="flex flex-col items-start justify-between gap-3 pb-2 sm:flex-row sm:items-center">
           <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-            © {new Date().getFullYear()} Abhay Kumar Pal · London
+            © {new Date().getFullYear()} Abhay Kumar Pal · ZkPAL · London
           </div>
           <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-            Operator console · v1.0
+            CV · v1.0
           </div>
         </div>
       </footer>

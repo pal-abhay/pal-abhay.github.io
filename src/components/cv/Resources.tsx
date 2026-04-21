@@ -54,12 +54,9 @@ const primary = [
 
 const placeholders = [
   { icon: Github, label: "GitHub" },
-  { icon: Twitter, label: "X / Twitter" },
+  { icon: Twitter, label: "X · ZkPAL" },
   { icon: Folder, label: "Case studies" },
-  { icon: Presentation, label: "Presentations" },
-  { icon: Newspaper, label: "Articles" },
   { icon: Award, label: "Certifications" },
-  { icon: FileText, label: "Project demos" },
 ];
 
 export function Resources() {
