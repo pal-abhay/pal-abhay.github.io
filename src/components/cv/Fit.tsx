@@ -10,13 +10,13 @@ export function Fit() {
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <SectionHeader
-              eyebrow="What I can help with"
+              eyebrow="Where I plug in"
               title={
                 <>
-                  Where I plug in <span className="text-gold">on day one.</span>
+                  Hire me to <span className="text-gold">do this on day one.</span>
                 </>
               }
-              description="Translated from background into hiring use cases — pick the closest match and let's talk."
+              description="Pick the closest match — that's the conversation we should have."
             />
             <ul className="mt-10 grid gap-2 sm:grid-cols-2">
               {useCases.map((u, i) => (
