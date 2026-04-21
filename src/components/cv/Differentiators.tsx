@@ -1,5 +1,4 @@
 import { motion } from "framer-motion";
-import { Check } from "lucide-react";
 import { differentiators } from "./data";
 import { SectionHeader } from "./SectionHeader";
 
@@ -41,17 +40,6 @@ export function Differentiators() {
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                 {d.summary}
               </p>
-              <ul className="mt-5 space-y-2 border-t border-border pt-4">
-                {d.points.map((p) => (
-                  <li
-                    key={p}
-                    className="flex items-start gap-2 text-[13px] leading-snug text-foreground/90"
-                  >
-                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold" />
-                    {p}
-                  </li>
-                ))}
-              </ul>
             </motion.div>
           ))}
         </div>
