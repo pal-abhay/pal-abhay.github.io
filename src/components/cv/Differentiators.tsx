@@ -9,14 +9,14 @@ export function Differentiators() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeader
           id="why"
-          eyebrow="Why I'm different"
+          eyebrow="Operator profile"
           title={
             <>
-              A rare combination of <span className="text-gold">crypto-native execution</span> and{" "}
-              <span className="text-electric">enterprise rigor</span>.
+              Crypto-native execution.{" "}
+              <span className="text-electric">Institutional muscle memory.</span>
             </>
           }
-          description="Most operators are one or the other. I bridge both — built to ship transactions cleanly today and the controls that scale tomorrow."
+          description="Most ops people are one or the other. I move size on-chain today and write the SOP that lets the next analyst do it tomorrow."
         />
 
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

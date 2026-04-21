@@ -38,7 +38,7 @@ export function NavBar() {
               Abhay Kumar Pal
             </div>
             <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-              Operator · DeFi Ops
+              AKP-01 · DeFi Ops · London
             </div>
           </div>
         </Link>
