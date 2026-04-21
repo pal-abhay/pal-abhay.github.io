@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Download, Linkedin, Mail } from "lucide-react";
+import { Download, Linkedin as LinkedinIcon, Mail } from "lucide-react";
 import { profile } from "./data";
 
 export function FinalCTA() {
@@ -62,7 +62,7 @@ export function FinalCTA() {
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-5 py-3 font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-foreground transition-all hover:border-electric/60 hover:text-electric"
             >
-              <Linkedin className="h-4 w-4" /> Connect on LinkedIn
+              <LinkedinIcon className="h-4 w-4" /> Connect on LinkedIn
             </a>
           </div>
         </motion.div>
