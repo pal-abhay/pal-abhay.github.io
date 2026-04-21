@@ -6,9 +6,6 @@ import {
   Phone,
   Code2,
   AtSign,
-  FileText,
-  Presentation,
-  Newspaper,
   Award,
   Folder,
   ArrowRight,
@@ -54,12 +51,9 @@ const primary = [
 
 const placeholders = [
   { icon: Github, label: "GitHub" },
-  { icon: Twitter, label: "X / Twitter" },
+  { icon: Twitter, label: "X · ZkPAL" },
   { icon: Folder, label: "Case studies" },
-  { icon: Presentation, label: "Presentations" },
-  { icon: Newspaper, label: "Articles" },
   { icon: Award, label: "Certifications" },
-  { icon: FileText, label: "Project demos" },
 ];
 
 export function Resources() {
@@ -108,7 +102,7 @@ export function Resources() {
           ))}
         </div>
 
-        <div className="mt-6 grid gap-2 sm:grid-cols-3 lg:grid-cols-7">
+        <div className="mt-6 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
           {placeholders.map((p) => (
             <div
               key={p.label}

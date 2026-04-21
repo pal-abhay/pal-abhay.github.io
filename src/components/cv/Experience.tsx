@@ -11,13 +11,14 @@ export function Experience() {
     <section id="experience" className="relative scroll-mt-24 py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeader
-          eyebrow="Experience timeline"
+          eyebrow="Experience"
           title={
             <>
               Five years across <span className="text-gold">on-chain ops</span> and{" "}
               <span className="text-electric">enterprise transformation.</span>
             </>
           }
+          description="Each role below answers the same three questions: what I did, what changed because of it, and why you should hire me for the next one."
         />
 
         <div className="relative mt-12">
@@ -55,21 +56,11 @@ export function Experience() {
                         </h3>
                         <div className="mt-1 text-sm text-gold">{role.company}</div>
                       </div>
-                      <div className="flex items-center gap-2">
-                        {role.outcomes.map((o) => (
-                          <span
-                            key={o}
-                            className="hidden rounded-md border border-border bg-surface px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground sm:inline-flex"
-                          >
-                            {o}
-                          </span>
-                        ))}
-                        <ChevronDown
-                          className={`h-5 w-5 text-muted-foreground transition-transform ${
-                            isOpen ? "rotate-180 text-gold" : ""
-                          }`}
-                        />
-                      </div>
+                      <ChevronDown
+                        className={`h-5 w-5 text-muted-foreground transition-transform ${
+                          isOpen ? "rotate-180 text-gold" : ""
+                        }`}
+                      />
                     </div>
 
                     <motion.div
@@ -78,13 +69,25 @@ export function Experience() {
                       transition={{ duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
                       className="overflow-hidden"
                     >
-                      <div className="mt-5 grid gap-6 border-t border-border pt-5 lg:grid-cols-12">
-                        <div className="lg:col-span-4">
-                          <div className="label-eyebrow">Mission</div>
-                          <p className="mt-2 text-sm leading-relaxed text-foreground/90">
-                            {role.mission}
+                      <div className="mt-5 space-y-6 border-t border-border pt-5">
+                        <div className="grid gap-6 lg:grid-cols-2">
+                          <Block label="What I did" items={role.didWhat} accent="silver" />
+                          <Block label="What changed" items={role.whatChanged} accent="gold" />
+                        </div>
+
+                        <div className="rounded-lg border border-electric/30 bg-electric-soft p-4">
+                          <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-electric">
+                            Why hire me for this next
+                          </div>
+                          <p className="mt-2 text-sm leading-relaxed text-foreground">
+                            {role.whyHire}
                           </p>
-                          <div className="label-eyebrow mt-5">Stack</div>
+                        </div>
+
+                        <div>
+                          <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+                            Stack
+                          </div>
                           <div className="mt-2 flex flex-wrap gap-1.5">
                             {role.stack.map((s) => (
                               <span
@@ -96,20 +99,6 @@ export function Experience() {
                             ))}
                           </div>
                         </div>
-                        <div className="lg:col-span-8">
-                          <div className="label-eyebrow">Responsibilities & outcomes</div>
-                          <ul className="mt-2 space-y-2">
-                            {role.responsibilities.map((r) => (
-                              <li
-                                key={r}
-                                className="flex gap-3 text-sm leading-relaxed text-foreground/90"
-                              >
-                                <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-gold" />
-                                {r}
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
                       </div>
                     </motion.div>
                   </button>
@@ -120,5 +109,42 @@ export function Experience() {
         </div>
       </div>
     </section>
+  );
+}
+
+function Block({
+  label,
+  items,
+  accent,
+}: {
+  label: string;
+  items: string[];
+  accent: "gold" | "silver";
+}) {
+  return (
+    <div>
+      <div
+        className={`font-mono text-[10px] uppercase tracking-[0.2em] ${
+          accent === "gold" ? "text-gold" : "text-muted-foreground"
+        }`}
+      >
+        {label}
+      </div>
+      <ul className="mt-3 space-y-2">
+        {items.map((r) => (
+          <li
+            key={r}
+            className="flex gap-3 text-sm leading-relaxed text-foreground/90"
+          >
+            <span
+              className={`mt-2 h-1 w-1 shrink-0 rounded-full ${
+                accent === "gold" ? "bg-gold" : "bg-silver/70"
+              }`}
+            />
+            {r}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
