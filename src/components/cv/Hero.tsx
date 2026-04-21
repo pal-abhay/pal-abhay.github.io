@@ -1,35 +1,54 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Download, Mail, CalendarClock } from "lucide-react";
-import { profile, heroStats, tickerItems } from "./data";
+import { profile, heroStats, tickerItems, terminalFeed } from "./data";
 
 export function Hero() {
   return (
     <section className="relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-24">
       <div className="hero-bg absolute inset-0 -z-10" />
       <div className="grid-bg absolute inset-0 -z-10 opacity-60" />
-      {/* scanline */}
       <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-px overflow-hidden">
         <div className="animate-scan h-32 w-full bg-gradient-to-b from-transparent via-electric/30 to-transparent" />
       </div>
 
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        {/* Top operator strip — coordinates / callsign */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6 }}
+          className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground"
+        >
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
+            <span className="inline-flex items-center gap-2">
+              <span className="blink-dot" />
+              <span className="text-foreground/90">Desk open · UTC+0</span>
+            </span>
+            <span>51.5074° N · 0.1278° W</span>
+            <span className="hidden sm:inline">CALLSIGN · {profile.callsign}</span>
+          </div>
+          <div className="flex items-center gap-4">
+            <span className="hidden sm:inline">v1.0 / Operator Console</span>
+            <span className="hash-text">0xA1·B2C3···7F9E</span>
+          </div>
+        </motion.div>
+
         <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-8">
-            {/* status row */}
+          <div className="lg:col-span-7">
             <motion.div
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="flex flex-wrap items-center gap-3"
+              className="flex flex-wrap items-center gap-2"
             >
-              <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/70 px-3 py-1 backdrop-blur">
-                <span className="blink-dot" />
-                <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-                  Available · London · UTC+0
-                </span>
+              <span className="rounded-md border border-gold/40 bg-gold-soft px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-gold">
+                DeFi Operations
               </span>
-              <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-                v1.0 · Operator Console
+              <span className="rounded-md border border-electric/40 bg-electric-soft px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-electric">
+                On-chain · BTC + EVM
+              </span>
+              <span className="rounded-md border border-border bg-surface/70 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+                ex-TCS · Quartz DLT
               </span>
             </motion.div>
 
@@ -37,11 +56,11 @@ export function Hero() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.05 }}
-              className="font-display text-balance mt-6 text-[2.6rem] font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl"
+              className="font-display text-balance mt-6 text-[2.6rem] font-semibold leading-[1.02] tracking-tight sm:text-6xl lg:text-[5rem]"
             >
-              Operating the rails
+              I run on-chain ops
               <br />
-              of <span className="text-gold">digital assets.</span>
+              like a <span className="text-gold sig-underline">regulated desk.</span>
             </motion.h1>
 
             <motion.p
@@ -53,18 +72,33 @@ export function Hero() {
               {profile.subheadline}
             </motion.p>
 
+            {/* Signature stat line */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.18 }}
+              className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground"
+            >
+              {profile.signature.split(" · ").map((seg, i) => (
+                <span key={seg} className="flex items-center gap-3">
+                  {i > 0 && <span className="h-1 w-1 rounded-full bg-gold/70" />}
+                  <span className={i === 0 || i === 2 ? "text-foreground" : ""}>{seg}</span>
+                </span>
+              ))}
+            </motion.div>
+
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="mt-8 flex flex-wrap items-center gap-3"
+              transition={{ duration: 0.6, delay: 0.24 }}
+              className="mt-9 flex flex-wrap items-center gap-3"
             >
               <a
-                href="#experience"
+                href="#impact"
                 className="group inline-flex items-center gap-2 rounded-md bg-gold px-5 py-3 font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-primary-foreground transition-all hover:brightness-110"
                 style={{ boxShadow: "var(--shadow-glow-gold)" }}
               >
-                View experience
+                See proof of execution
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </a>
               <a
@@ -75,60 +109,86 @@ export function Hero() {
                 <Download className="h-4 w-4" /> Download CV
               </a>
               <a
-                href={`mailto:${profile.email}`}
+                href={`mailto:${profile.email}?subject=Intro%20—%20${encodeURIComponent(profile.name)}`}
                 className="inline-flex items-center gap-2 rounded-md border border-border bg-transparent px-5 py-3 font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-muted-foreground transition-all hover:text-foreground"
               >
                 <Mail className="h-4 w-4" /> Contact
               </a>
               <a
-                href={`mailto:${profile.email}?subject=Intro%20call%20—%20Abhay%20Kumar%20Pal`}
-                className="inline-flex items-center gap-2 rounded-md border border-border bg-transparent px-5 py-3 font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-muted-foreground transition-all hover:text-foreground"
+                href={`mailto:${profile.email}?subject=Intro%20call%20—%20${encodeURIComponent(profile.name)}`}
+                className="inline-flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground"
               >
-                <CalendarClock className="h-4 w-4" /> Book a call
+                <CalendarClock className="h-4 w-4" /> or book a 20-min call →
               </a>
             </motion.div>
           </div>
 
-          {/* Right console card */}
+          {/* Right — Operator Terminal (distinctive) */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.15 }}
-            className="lg:col-span-4"
+            className="lg:col-span-5"
           >
-            <div className="panel rounded-xl p-5">
-              <div className="flex items-center justify-between border-b border-border pb-3">
-                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-                  Operator Snapshot
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-destructive/70" />
-                  <span className="h-1.5 w-1.5 rounded-full bg-gold/70" />
-                  <span className="h-1.5 w-1.5 rounded-full bg-success" />
+            <div className="panel relative rounded-xl">
+              <span className="corner tl" />
+              <span className="corner tr" />
+              <span className="corner bl" />
+              <span className="corner br" />
+
+              {/* Header bar */}
+              <div className="flex items-center justify-between border-b border-border px-4 py-2.5">
+                <div className="flex items-center gap-2">
+                  <span className="h-2 w-2 rounded-full bg-destructive/70" />
+                  <span className="h-2 w-2 rounded-full bg-gold/80" />
+                  <span className="h-2 w-2 rounded-full bg-success" />
+                  <span className="ml-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                    operator://akp-01/console
+                  </span>
+                </div>
+                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-success">
+                  LIVE
                 </span>
               </div>
-              <dl className="mt-4 grid gap-3">
-                {heroStats.map((s, i) => (
-                  <div
-                    key={s.label}
-                    className="flex items-baseline justify-between gap-3 border-b border-border/60 pb-3 last:border-0 last:pb-0"
-                    style={{ animationDelay: `${i * 80}ms` }}
-                  >
-                    <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+
+              {/* Stat grid */}
+              <div className="grid grid-cols-2 divide-x divide-y divide-border border-b border-border">
+                {heroStats.slice(0, 4).map((s) => (
+                  <div key={s.label} className="p-4">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
                       {s.label}
-                    </dt>
-                    <dd className="font-display text-2xl font-semibold text-gold">
+                    </div>
+                    <div className="font-display data-pulse mt-1 text-2xl font-semibold text-gold">
                       {s.value}
-                    </dd>
+                    </div>
                   </div>
                 ))}
-              </dl>
-              <div className="mt-4 rounded-md border border-border bg-background/40 p-3">
+              </div>
+
+              {/* Terminal feed */}
+              <div className="px-1 py-2">
+                <div className="px-3 pb-1 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                  ▸ recent operations <span className="text-foreground/40">(illustrative)</span>
+                </div>
+                {terminalFeed.map((row) => (
+                  <div key={row.t} className="term-row">
+                    <span className="text-muted-foreground/80">{row.t}</span>
+                    <span className={`term-tag ${row.status === "ok" ? "ok" : "warn"}`}>
+                      {row.tag}
+                    </span>
+                    <span className="truncate text-foreground/85">{row.text}</span>
+                    <span className="text-muted-foreground/70">{row.chain}</span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Coverage strip */}
+              <div className="border-t border-border px-4 py-3">
                 <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
                   Coverage
                 </div>
-                <div className="mt-1 text-sm text-foreground">
-                  Bitcoin · Ordinals · Runes · Ethereum · EVM L2s · DeFi protocols
+                <div className="mt-1 text-sm text-foreground/90">
+                  Bitcoin · Ordinals · Runes · Ethereum · EVM L2s · Aave · Maple · Yearn · Pendle
                 </div>
               </div>
             </div>
