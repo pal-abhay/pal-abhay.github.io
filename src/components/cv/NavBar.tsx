@@ -30,7 +30,7 @@ export function NavBar() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
         <Link to="/" className="group flex items-center gap-2.5">
           <div className="relative flex h-8 w-8 items-center justify-center rounded-md border border-border bg-surface">
-            <span className="font-mono text-[10px] font-bold text-gold">Zk</span>
+            <span className="font-display text-sm font-bold text-gold">A</span>
             <span className="absolute -bottom-0.5 -right-0.5 h-1.5 w-1.5 rounded-full bg-success" />
           </div>
           <div className="leading-tight">
@@ -38,7 +38,7 @@ export function NavBar() {
               Abhay Kumar Pal
             </div>
             <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-              ZkPAL · DeFi Operations
+              DeFi Operations · London
             </div>
           </div>
         </Link>

@@ -1,6 +1,5 @@
 export const profile = {
   name: "Abhay Kumar Pal",
-  callSign: "ZkPAL",
   location: "London, United Kingdom",
   email: "abhaykumarpal22@gmail.com",
   linkedin: "https://www.linkedin.com/in/abhay-kumar-pal/",
