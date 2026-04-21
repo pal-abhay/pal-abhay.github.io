@@ -60,7 +60,7 @@ export function NavBar() {
             href="#contact"
             className="hidden rounded-md border border-border bg-surface px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-foreground transition-all hover:border-gold/50 hover:text-gold sm:inline-flex"
           >
-            Hire me
+            Contact me
           </a>
         </div>
       </div>

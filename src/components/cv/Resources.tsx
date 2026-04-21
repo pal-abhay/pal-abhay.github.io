@@ -9,7 +9,7 @@ const primary = [
   {
     icon: Download,
     label: "Download CV",
-    sub: "PDF · 1 page",
+    sub: "PDF · 2 pages",
     href: profile.cvFile,
     download: true,
     accent: "gold" as const,

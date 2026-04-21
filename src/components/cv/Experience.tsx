@@ -18,7 +18,7 @@ export function Experience() {
               <span className="text-electric">enterprise transformation.</span>
             </>
           }
-          description="Each role below answers the same three questions: what I did, what changed because of it, and why you should hire me for the next one."
+          description="Each role below answers the same three questions: what I did, what changed because of it, and why I'm the right operator for the next one."
         />
 
         <div className="relative mt-12">
@@ -77,7 +77,7 @@ export function Experience() {
 
                         <div className="rounded-lg border border-electric/30 bg-electric-soft p-4">
                           <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-electric">
-                            Why hire me for this next
+                            Why I'm the right hire next
                           </div>
                           <p className="mt-2 text-sm leading-relaxed text-foreground">
                             {role.whyHire}
