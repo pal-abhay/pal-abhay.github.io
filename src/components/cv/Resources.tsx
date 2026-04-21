@@ -1,19 +1,7 @@
 import { motion } from "framer-motion";
-import {
-  Download,
-  Briefcase,
-  Mail,
-  Phone,
-  Code2,
-  AtSign,
-  Award,
-  Folder,
-  ArrowRight,
-} from "lucide-react";
+import { Download, Briefcase, Mail, Phone, ArrowRight } from "lucide-react";
 
 const Linkedin = Briefcase;
-const Github = Code2;
-const Twitter = AtSign;
 import { profile } from "./data";
 import { SectionHeader } from "./SectionHeader";
 
@@ -49,13 +37,6 @@ const primary = [
   },
 ];
 
-const placeholders = [
-  { icon: Github, label: "GitHub" },
-  { icon: Twitter, label: "X · ZkPAL" },
-  { icon: Folder, label: "Case studies" },
-  { icon: Award, label: "Certifications" },
-];
-
 export function Resources() {
   return (
     <section className="relative py-20 sm:py-24">
@@ -67,7 +48,7 @@ export function Resources() {
               The <span className="text-gold">paper trail.</span>
             </>
           }
-          description="Everything a recruiter or founder needs to evaluate quickly. More artefacts coming soon."
+          description="Everything a recruiter or founder needs to evaluate quickly."
         />
 
         <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -99,23 +80,6 @@ export function Resources() {
               </div>
               <ArrowRight className="h-4 w-4 text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:text-foreground" />
             </motion.a>
-          ))}
-        </div>
-
-        <div className="mt-6 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-          {placeholders.map((p) => (
-            <div
-              key={p.label}
-              className="flex items-center gap-2 rounded-lg border border-dashed border-border/80 bg-surface/30 px-3 py-2.5"
-            >
-              <p.icon className="h-3.5 w-3.5 text-muted-foreground" />
-              <div className="flex-1 truncate font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-                {p.label}
-              </div>
-              <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground/70">
-                soon
-              </span>
-            </div>
           ))}
         </div>
       </div>

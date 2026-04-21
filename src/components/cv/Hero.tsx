@@ -24,10 +24,6 @@ export function Hero() {
                   Available for hire · London · UK
                 </span>
               </span>
-              <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-gold">
-                <span className="h-1 w-1 rounded-full bg-gold" />
-                Call sign · ZkPAL
-              </span>
             </motion.div>
 
             <motion.div
