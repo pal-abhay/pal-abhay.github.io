@@ -1,7 +1,22 @@
 import { motion } from "framer-motion";
-import { Download, Briefcase, Mail, Phone, ArrowRight } from "lucide-react";
+import {
+  Download,
+  Briefcase,
+  Mail,
+  Phone,
+  Code2,
+  AtSign,
+  FileText,
+  Presentation,
+  Newspaper,
+  Award,
+  Folder,
+  ArrowRight,
+} from "lucide-react";
 
 const Linkedin = Briefcase;
+const Github = Code2;
+const Twitter = AtSign;
 import { profile } from "./data";
 import { SectionHeader } from "./SectionHeader";
 
@@ -37,19 +52,28 @@ const primary = [
   },
 ];
 
+const placeholders = [
+  { icon: Github, label: "GitHub" },
+  { icon: Twitter, label: "X / Twitter" },
+  { icon: Folder, label: "Case studies" },
+  { icon: Presentation, label: "Presentations" },
+  { icon: Newspaper, label: "Articles" },
+  { icon: Award, label: "Certifications" },
+  { icon: FileText, label: "Project demos" },
+];
 
 export function Resources() {
   return (
     <section className="relative py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeader
-          eyebrow="Direct lines"
+          eyebrow="Resources"
           title={
             <>
-              The fastest way to <span className="text-gold">reach me.</span>
+              The <span className="text-gold">paper trail.</span>
             </>
           }
-          description="One PDF, one inbox, one profile. Same-day response on weekdays."
+          description="Everything a recruiter or founder needs to evaluate quickly. More artefacts coming soon."
         />
 
         <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -84,6 +108,22 @@ export function Resources() {
           ))}
         </div>
 
+        <div className="mt-6 grid gap-2 sm:grid-cols-3 lg:grid-cols-7">
+          {placeholders.map((p) => (
+            <div
+              key={p.label}
+              className="flex items-center gap-2 rounded-lg border border-dashed border-border/80 bg-surface/30 px-3 py-2.5"
+            >
+              <p.icon className="h-3.5 w-3.5 text-muted-foreground" />
+              <div className="flex-1 truncate font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+                {p.label}
+              </div>
+              <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground/70">
+                soon
+              </span>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

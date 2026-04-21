@@ -37,10 +37,10 @@ export function Impact() {
           eyebrow="Proof of execution"
           title={
             <>
-              Numbers I <span className="text-gold">personally moved.</span>
+              Selected impact, <span className="text-gold">not slogans.</span>
             </>
           }
-          description="No adjectives. Each line below is a transaction I sent, a workflow I governed, a wallet I reconciled, or a launch I shipped."
+          description="Specifics over adjectives. Each number below is something I personally executed, governed, monitored or designed."
         />
 
         <div ref={ref} className="mt-12 grid gap-6 lg:grid-cols-12">

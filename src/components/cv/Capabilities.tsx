@@ -7,13 +7,13 @@ export function Capabilities() {
     <section id="capabilities" className="relative scroll-mt-24 py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeader
-          eyebrow="Command map"
+          eyebrow="Capability matrix"
           title={
             <>
-              Four domains. <span className="text-gold">One operator.</span>
+              An <span className="text-gold">operator command map</span>, not a skill list.
             </>
           }
-          description="On-chain ops, ecosystems, analysis tooling, and enterprise BA — interlocking so the desk runs without me holding it together."
+          description="Four interlocking domains. Together they let me run on-chain operations with the same discipline as a regulated desk."
         />
 
         <div className="mt-12 grid gap-4 sm:grid-cols-2">

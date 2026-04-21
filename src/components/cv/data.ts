@@ -4,25 +4,12 @@ export const profile = {
   email: "abhaykumarpal22@gmail.com",
   linkedin: "https://www.linkedin.com/in/abhay-kumar-pal/",
   cvFile: "/Abhay-Kumar-Pal-CV.pdf",
-  callsign: "AKP-01",
   headline: "Operating the rails of digital assets.",
   subheadline:
-    "I run on-chain fund operations the way a regulated desk runs settlements — segregated wallets, multisig approvals, monitored protocols, reconciled to the cent. Crypto-native execution with institutional muscle memory.",
+    "DeFi Operations professional bringing on-chain execution, wallet infrastructure, liquidity operations and reconciliation discipline to digital asset teams — with the process rigor of an enterprise business analyst.",
   positioning:
     "On-chain fund infrastructure · Wallet & multisig governance · Reconciliations & controls · Token launch operations",
-  signature:
-    "5 yrs · 200+ txs · 100% accuracy · $5M+ flows · 30+ launches · 0 incidents",
 };
-
-// Mock terminal feed — illustrative, not live data
-export const terminalFeed = [
-  { t: "09:41:22", tag: "TX", chain: "BTC", text: "Treasury → LP-02 · 2.40 BTC · confirmed (3/3)", status: "ok" },
-  { t: "09:38:10", tag: "MULTISIG", chain: "ETH", text: "2-of-3 approved · 410k USDC · reserves rebalance", status: "ok" },
-  { t: "09:31:55", tag: "RECON", chain: "—", text: "Wallets 35/35 matched · books vs. on-chain · Δ 0.00", status: "ok" },
-  { t: "09:22:08", tag: "MONITOR", chain: "ETH", text: "Aave health factor 2.41 · within band", status: "ok" },
-  { t: "09:14:33", tag: "GAS", chain: "ETH", text: "Base fee 14 gwei · queued 2 ops to next block", status: "warn" },
-  { t: "09:02:17", tag: "LAUNCH", chain: "BTC", text: "Day-30 review · $10M peak MC · 100 BTC volume", status: "ok" },
-];
 
 export const heroStats = [
   { value: "200+", label: "On-chain transactions executed" },
